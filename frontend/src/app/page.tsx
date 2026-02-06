@@ -127,34 +127,108 @@ export default function Home() {
               </motion.div>
             </div>
 
-            {/* Right Content - Profile Image */}
+            {/* Right Content - Animated Tech Visualization */}
             <motion.div
               variants={fadeInUp}
               className="order-1 md:order-2 flex justify-center"
             >
-              <div className="relative">
+              <div className="relative w-72 h-72 md:w-96 md:h-96">
+                {/* Outer rotating ring */}
                 <motion.div
-                  animate={{
-                    scale: [1, 1.05, 1],
-                    rotate: [0, 2, -2, 0],
-                  }}
-                  transition={{
-                    duration: 6,
-                    repeat: Infinity,
-                    repeatType: "reverse",
-                  }}
-                  className="absolute inset-0 bg-gradient-to-r from-blue-500/30 to-cyan-500/30 rounded-full blur-2xl"
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                  className="absolute inset-0 rounded-full border-2 border-dashed border-blue-500/30"
                 />
-                <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-slate-800/50 light:border-slate-200 shadow-2xl shadow-blue-500/20">
-                  <Image
-                    src={home.heroImage}
-                    alt={`${home.name} - Professional Portrait`}
-                    fill
-                    className="object-cover"
-                    priority
-                    data-testid="hero-image"
-                  />
+                
+                {/* Middle pulsing ring */}
+                <motion.div
+                  animate={{ scale: [1, 1.1, 1], opacity: [0.3, 0.6, 0.3] }}
+                  transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+                  className="absolute inset-4 rounded-full border border-cyan-400/40"
+                />
+                
+                {/* Inner glow */}
+                <motion.div
+                  animate={{ scale: [1, 1.05, 1] }}
+                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                  className="absolute inset-8 rounded-full bg-gradient-to-br from-blue-500/20 to-cyan-500/20 blur-xl"
+                />
+                
+                {/* Center core */}
+                <div className="absolute inset-12 rounded-full bg-gradient-to-br from-slate-900 to-slate-800 border border-slate-700/50 flex items-center justify-center overflow-hidden">
+                  {/* Animated code lines */}
+                  <div className="absolute inset-0 opacity-30">
+                    {[...Array(8)].map((_, i) => (
+                      <motion.div
+                        key={i}
+                        initial={{ x: "-100%", opacity: 0 }}
+                        animate={{ x: "200%", opacity: [0, 1, 0] }}
+                        transition={{
+                          duration: 3,
+                          repeat: Infinity,
+                          delay: i * 0.4,
+                          ease: "linear",
+                        }}
+                        className="h-px bg-gradient-to-r from-transparent via-blue-400 to-transparent"
+                        style={{ marginTop: `${12 + i * 14}%` }}
+                      />
+                    ))}
+                  </div>
+                  
+                  {/* Central icon */}
+                  <motion.div
+                    animate={{ rotateY: [0, 360] }}
+                    transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+                    className="relative z-10"
+                  >
+                    <Brain className="w-16 h-16 md:w-20 md:h-20 text-blue-400" />
+                  </motion.div>
                 </div>
+                
+                {/* Orbiting icons */}
+                {[
+                  { Icon: Code2, delay: 0, color: "text-cyan-400" },
+                  { Icon: Database, delay: 2, color: "text-blue-400" },
+                  { Icon: Cloud, delay: 4, color: "text-purple-400" },
+                ].map(({ Icon, delay, color }, index) => (
+                  <motion.div
+                    key={index}
+                    animate={{ rotate: 360 }}
+                    transition={{ duration: 12, repeat: Infinity, ease: "linear", delay }}
+                    className="absolute inset-0"
+                    style={{ transformOrigin: "center center" }}
+                  >
+                    <motion.div
+                      animate={{ scale: [1, 1.2, 1] }}
+                      transition={{ duration: 2, repeat: Infinity, delay: delay / 2 }}
+                      className="absolute -top-2 left-1/2 -translate-x-1/2 p-3 rounded-xl bg-slate-900/90 border border-slate-700/50 shadow-lg"
+                    >
+                      <Icon className={`w-5 h-5 ${color}`} />
+                    </motion.div>
+                  </motion.div>
+                ))}
+                
+                {/* Floating particles */}
+                {[...Array(6)].map((_, i) => (
+                  <motion.div
+                    key={`particle-${i}`}
+                    animate={{
+                      y: [0, -20, 0],
+                      x: [0, Math.sin(i) * 10, 0],
+                      opacity: [0.2, 0.8, 0.2],
+                    }}
+                    transition={{
+                      duration: 3 + i * 0.5,
+                      repeat: Infinity,
+                      delay: i * 0.3,
+                    }}
+                    className="absolute w-2 h-2 rounded-full bg-blue-400/60"
+                    style={{
+                      top: `${20 + Math.random() * 60}%`,
+                      left: `${20 + Math.random() * 60}%`,
+                    }}
+                  />
+                ))}
               </div>
             </motion.div>
           </motion.div>
