@@ -1,24 +1,26 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, Variants, Easing, TargetAndTransition } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, MapPin, Mail, Phone, Download } from "lucide-react";
+import { ArrowRight, MapPin, Mail } from "lucide-react";
 import { portfolioData } from "@/lib/data";
 import { PageTransition, staggerContainer, fadeInUp } from "@/components/page-transition";
+
+const easeOutCubic: Easing = [0.33, 1, 0.68, 1];
 
 export default function Home() {
   const { home } = portfolioData;
 
-  const letterVariants = {
+  const letterVariants: Variants = {
     hidden: { opacity: 0, y: 50 },
-    visible: (i: number) => ({
+    visible: (i: number): TargetAndTransition => ({
       opacity: 1,
       y: 0,
       transition: {
         delay: i * 0.03,
         duration: 0.5,
-        ease: "easeOut",
+        ease: easeOutCubic,
       },
     }),
   };
