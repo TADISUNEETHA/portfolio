@@ -1,0 +1,149 @@
+{
+  "project_metadata": {
+    "name": "Suneetha Tadi Portfolio",
+    "type": "Portfolio",
+    "tech_stack": ["Next.js 14+", "TypeScript", "Tailwind CSS", "Framer Motion", "Shadcn UI", "React Icons"],
+    "theme_preference": "Dark Mode Default (Deep Navy/Blue)",
+    "target_audience": "Recruiters, Hiring Managers, Tech Collaborators"
+  },
+  "design_system": {
+    "typography": {
+      "font_family": {
+        "heading": "Outfit, sans-serif",
+        "body": "Plus Jakarta Sans, sans-serif",
+        "mono": "JetBrains Mono, monospace"
+      },
+      "scale": {
+        "h1": "text-5xl md:text-7xl font-bold tracking-tight",
+        "h2": "text-3xl md:text-5xl font-semibold tracking-tight",
+        "h3": "text-2xl md:text-3xl font-medium",
+        "body": "text-base md:text-lg leading-relaxed",
+        "caption": "text-sm text-slate-400 uppercase tracking-widest"
+      },
+      "import_url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    },
+    "colors": {
+      "palette": {
+        "background": "#020617",
+        "surface": "#0F172A",
+        "surface_highlight": "#1E293B",
+        "primary": "#3B82F6",
+        "primary_glow": "rgba(59, 130, 246, 0.5)",
+        "secondary": "#06B6D4",
+        "accent": "#6366F1",
+        "text_primary": "#F8FAFC",
+        "text_secondary": "#94A3B8",
+        "border": "#1E293B",
+        "success": "#10B981",
+        "error": "#EF4444"
+      },
+      "usage": {
+        "body_bg": "bg-[#020617]",
+        "card_bg": "bg-[#0F172A]/80 backdrop-blur-md",
+        "primary_gradient": "bg-gradient-to-r from-blue-500 to-cyan-400",
+        "text_gradient": "bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-cyan-300"
+      }
+    },
+    "spacing": {
+      "container_padding": "px-6 md:px-12 lg:px-24",
+      "section_gap": "py-20 md:py-32",
+      "element_gap": "gap-6 md:gap-8"
+    },
+    "borders": {
+      "radius": {
+        "default": "rounded-xl",
+        "card": "rounded-2xl",
+        "button": "rounded-full"
+      },
+      "style": "border border-slate-800/50"
+    },
+    "effects": {
+      "glass": "backdrop-blur-xl bg-slate-900/70 border border-slate-800/50",
+      "glow": "shadow-[0_0_20px_rgba(59,130,246,0.3)]",
+      "hover_lift": "hover:-translate-y-1 transition-transform duration-300"
+    }
+  },
+  "assets": {
+    "images": {
+      "hero_profile": {
+        "url": "https://images.unsplash.com/photo-1615965763777-785b2b0e9162?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBpbmRpYW4lMjB3b21hbiUyMHNvZnR3YXJlJTIwZW5naW5lZXIlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NzA0MDg1MTN8MA&ixlib=rb-4.1.0&q=85",
+        "alt": "Suneetha Tadi - Professional Portrait",
+        "usage": "Hero section, circular or shaped mask"
+      },
+      "hero_background": {
+        "url": "https://images.unsplash.com/photo-1767477665602-ab4e96be7701?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODd8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGFydGlmaWNpYWwlMjBpbnRlbGxpZ2VuY2UlMjBuZXVyYWwlMjBuZXR3b3JrJTIwYmx1ZSUyMG5hdnklMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc3MDQwODUxOHww&ixlib=rb-4.1.0&q=85",
+        "alt": "Abstract AI Neural Network Background",
+        "usage": "Hero background overlay with low opacity"
+      },
+      "project_thumbnails": [
+        "https://images.unsplash.com/photo-1620555791739-438a95e7ff65?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODd8MHwxfHNlYXJjaHwzfHxhYnN0cmFjdCUyMGFydGlmaWNpYWwlMjBpbnRlbGxpZ2VuY2UlMjBuZXVyYWwlMjBuZXR3b3JrJTIwYmx1ZSUyMG5hdnklMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc3MDQwODUxOHww&ixlib=rb-4.1.0&q=85",
+        "https://images.unsplash.com/photo-1748362904327-a58fc1f0bced?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODd8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGFydGlmaWNpYWwlMjBpbnRlbGxpZ2VuY2UlMjBuZXVyYWwlMjBuZXR3b3JrJTIwYmx1ZSUyMG5hdnklMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc3MDQwODUxOHww&ixlib=rb-4.1.0&q=85",
+        "https://images.unsplash.com/photo-1582613051119-76ac733b8678?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODd8MHwxfHNlYXJjaHw0fHxhYnN0cmFjdCUyMGFydGlmaWNpYWwlMjBpbnRlbGxpZ2VuY2UlMjBuZXVyYWwlMjBuZXR3b3JrJTIwYmx1ZSUyMG5hdnklMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc3MDQwODUxOHww&ixlib=rb-4.1.0&q=85"
+      ]
+    },
+    "icons": {
+      "library": "react-icons",
+      "sets": ["Fa", "Si", "Hi", "Lu"],
+      "usage": "Use Lucide (Lu) for UI elements, Simple Icons (Si) for tech stack logos"
+    }
+  },
+  "layout_strategies": {
+    "hero": {
+      "type": "Split Asymmetrical",
+      "description": "Left aligned text with large gradient heading. Right side features the profile image floating with a subtle 3D-like glow or neural network particle effect behind it.",
+      "cta": "Two buttons: Primary (View Projects) and Secondary (Contact Me - Outline style)"
+    },
+    "experience": {
+      "type": "Vertical Timeline",
+      "description": "A central or left-aligned line with glowing nodes. Cards branch off. Use 'connecting dots' metaphor to represent neural pathways.",
+      "card_style": "Glassmorphic cards with date on one side and content on the other (desktop) or stacked (mobile)."
+    },
+    "skills": {
+      "type": "Bento Grid",
+      "description": "Categorized grid (Frontend, Backend, AI/ML, Tools). The 'AI/ML' category should be the largest, most prominent block with a subtle animated background.",
+      "interaction": "Hovering over a skill icon triggers a glow effect."
+    },
+    "projects": {
+      "type": "Masonry or Grid",
+      "description": "8 cards. Featured projects get double column span. Cards reveal details on hover (slide up overlay).",
+      "content": "Title, Tech Stack tags, Short description, GitHub/Live links."
+    }
+  },
+  "animations": {
+    "library": "framer-motion",
+    "preferences": {
+      "page_transition": "Fade in + Slide up (y: 20 -> 0)",
+      "scroll_reveal": "Staggered children for lists/grids. Viewport margin: -100px.",
+      "hover": "Scale 1.02, Shadow bloom, Border color shift.",
+      "text_effect": "Character or Word stagger for the main Hero Heading."
+    }
+  },
+  "components": {
+    "navbar": {
+      "style": "Floating Pill",
+      "position": "Fixed top-6 inset-x-0 mx-auto max-w-2xl z-50",
+      "appearance": "Glassmorphism (backdrop-blur-md bg-slate-900/80 border border-slate-800)",
+      "items": ["Home", "Experience", "Skills", "Projects", "Blog", "Contact"]
+    },
+    "footer": {
+      "style": "Minimal",
+      "content": "Social links (LinkedIn, GitHub, Twitter), Copyright, 'Built with Next.js & Love'"
+    },
+    "contact_form": {
+      "style": "Clean Input Fields",
+      "fields": ["Name", "Email", "Subject", "Message"],
+      "button": "Send Message (with loading state and success toast)"
+    }
+  },
+  "universal_guidelines": [
+    "Use 'Outfit' font for all headings to give a modern, tech-forward feel.",
+    "Ensure all text has sufficient contrast against the dark background (APCA check).",
+    "Do NOT use pure black (#000000). Use Slate-950 (#020617) for richness.",
+    "Use gradients sparingly - mainly for text highlights or button borders, not full backgrounds.",
+    "All interactive elements must have a `data-testid` attribute.",
+    "Images must use `next/image` with proper sizing and priority attributes.",
+    "Use `lucide-react` for UI icons and `react-icons/si` for brand/tech logos.",
+    "Implement a 'Scroll to Top' button that appears after scrolling down 2 screens."
+  ],
+  "instructions_to_main_agent": "Initialize a Next.js 14 app with TypeScript and Tailwind. Install `framer-motion`, `clsx`, `tailwind-merge`, `react-icons`, `lucide-react`. Create the folder structure: `/components`, `/app`, `/lib`. Implement the design system in `tailwind.config.ts` first. Use the provided image URLs for placeholders. Ensure the 'AI/ML' expertise is visually highlighted throughout the site."
+}
