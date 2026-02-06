@@ -1,65 +1,191 @@
+"use client";
+
+import { motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, MapPin, Mail, Phone, Download } from "lucide-react";
+import { portfolioData } from "@/lib/data";
+import { PageTransition, staggerContainer, fadeInUp } from "@/components/page-transition";
 
 export default function Home() {
+  const { home } = portfolioData;
+
+  const letterVariants = {
+    hidden: { opacity: 0, y: 50 },
+    visible: (i: number) => ({
+      opacity: 1,
+      y: 0,
+      transition: {
+        delay: i * 0.03,
+        duration: 0.5,
+        ease: "easeOut",
+      },
+    }),
+  };
+
+  const nameLetters = home.name.split("");
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <PageTransition>
+      <section
+        className="min-h-screen flex items-center justify-center px-6 md:px-12 lg:px-24 py-20 relative overflow-hidden"
+        data-testid="hero-section"
+      >
+        {/* Background Effect */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute top-1/4 -left-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl" />
+          <div className="absolute bottom-1/4 -right-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl" />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+        <div className="max-w-6xl mx-auto w-full relative z-10">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            animate="show"
+            className="grid md:grid-cols-2 gap-12 md:gap-20 items-center"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            {/* Left Content */}
+            <div className="order-2 md:order-1">
+              <motion.p
+                variants={fadeInUp}
+                className="text-sm uppercase tracking-widest text-blue-400 mb-4"
+              >
+                Welcome to my portfolio
+              </motion.p>
+
+              <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-6">
+                {nameLetters.map((letter, i) => (
+                  <motion.span
+                    key={i}
+                    custom={i}
+                    variants={letterVariants}
+                    initial="hidden"
+                    animate="visible"
+                    className="inline-block text-gradient"
+                    style={{ whiteSpace: letter === " " ? "pre" : "normal" }}
+                  >
+                    {letter === " " ? "\u00A0" : letter}
+                  </motion.span>
+                ))}
+              </h1>
+
+              <motion.h2
+                variants={fadeInUp}
+                className="text-xl md:text-2xl font-medium text-slate-300 light:text-slate-600 mb-6"
+              >
+                {home.title}
+              </motion.h2>
+
+              <motion.p
+                variants={fadeInUp}
+                className="text-base md:text-lg text-slate-400 light:text-slate-500 leading-relaxed mb-8 max-w-xl"
+              >
+                {home.summary}
+              </motion.p>
+
+              <motion.div
+                variants={fadeInUp}
+                className="flex flex-wrap gap-4 text-sm text-slate-400 mb-8"
+              >
+                <span className="flex items-center gap-2">
+                  <MapPin className="w-4 h-4 text-blue-400" />
+                  {home.location}
+                </span>
+                <span className="flex items-center gap-2">
+                  <Mail className="w-4 h-4 text-blue-400" />
+                  {home.email}
+                </span>
+              </motion.div>
+
+              <motion.div
+                variants={fadeInUp}
+                className="flex flex-wrap gap-4"
+              >
+                <Link href="/projects">
+                  <motion.button
+                    whileHover={{ scale: 1.02, boxShadow: "0 0 30px rgba(59, 130, 246, 0.5)" }}
+                    whileTap={{ scale: 0.98 }}
+                    className="px-6 py-3 bg-gradient-to-r from-blue-500 to-cyan-400 text-white font-medium rounded-full flex items-center gap-2 shadow-lg shadow-blue-500/30 transition-all duration-300"
+                    data-testid="view-projects-btn"
+                  >
+                    View Projects
+                    <ArrowRight className="w-4 h-4" />
+                  </motion.button>
+                </Link>
+
+                <Link href="/contact">
+                  <motion.button
+                    whileHover={{ scale: 1.02, borderColor: "rgba(59, 130, 246, 0.8)" }}
+                    whileTap={{ scale: 0.98 }}
+                    className="px-6 py-3 border border-slate-700 light:border-slate-300 text-slate-300 light:text-slate-700 font-medium rounded-full hover:bg-slate-800/30 light:hover:bg-slate-100 transition-all duration-300"
+                    data-testid="contact-btn"
+                  >
+                    {home.ctaButton}
+                  </motion.button>
+                </Link>
+              </motion.div>
+            </div>
+
+            {/* Right Content - Profile Image */}
+            <motion.div
+              variants={fadeInUp}
+              className="order-1 md:order-2 flex justify-center"
+            >
+              <div className="relative">
+                <motion.div
+                  animate={{
+                    scale: [1, 1.05, 1],
+                    rotate: [0, 2, -2, 0],
+                  }}
+                  transition={{
+                    duration: 6,
+                    repeat: Infinity,
+                    repeatType: "reverse",
+                  }}
+                  className="absolute inset-0 bg-gradient-to-r from-blue-500/30 to-cyan-500/30 rounded-full blur-2xl"
+                />
+                <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-slate-800/50 light:border-slate-200 shadow-2xl shadow-blue-500/20">
+                  <Image
+                    src={home.heroImage}
+                    alt={`${home.name} - Professional Portrait`}
+                    fill
+                    className="object-cover"
+                    priority
+                    data-testid="hero-image"
+                  />
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+
+          {/* Quick Stats */}
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1, duration: 0.6 }}
+            className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-6"
+            data-testid="quick-stats"
           >
-            Documentation
-          </a>
+            {[
+              { label: "Years Experience", value: "3+" },
+              { label: "Projects Completed", value: "8+" },
+              { label: "Technologies", value: "40+" },
+              { label: "Companies", value: "5" },
+            ].map((stat, index) => (
+              <motion.div
+                key={stat.label}
+                whileHover={{ scale: 1.05, y: -5 }}
+                className="glass rounded-2xl p-6 text-center hover:glow transition-all duration-300"
+              >
+                <div className="text-3xl md:text-4xl font-bold text-gradient mb-2">
+                  {stat.value}
+                </div>
+                <div className="text-sm text-slate-400">{stat.label}</div>
+              </motion.div>
+            ))}
+          </motion.div>
         </div>
-      </main>
-    </div>
+      </section>
+    </PageTransition>
   );
 }
