@@ -1,9 +1,8 @@
 "use client";
 
 import { motion, Variants, Easing, TargetAndTransition } from "framer-motion";
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, MapPin, Mail } from "lucide-react";
+import { ArrowRight, MapPin, Mail, Code2, Brain, Database, Cloud } from "lucide-react";
 import { portfolioData } from "@/lib/data";
 import { PageTransition, staggerContainer, fadeInUp } from "@/components/page-transition";
 
